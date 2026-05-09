@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #08090d;
+  --color-surface: #0f1117;
+  --color-card: #161922;
+  --color-card-light: #1c2030;
+  --color-border: #232736;
+  --color-border-light: #2c3249;
+  
+  --color-text-main: #dde3f0;
+  --color-muted: #6b7591;
+  --color-faint: #3d4560;
+
+  /* Priority & Functional Colors */
+  --color-p1: #ef4444;
+  --color-p2: #f97316;
+  --color-p3: #6b7591;
+  
+  --color-brand-blue: #3b82f6;
+  --color-brand-indigo: #6366f1;
+}
+
+.light {
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-card: #ffffff;
+  --color-card-light: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-border-light: #cbd5e1;
+  
+  --color-text-main: #1e293b;
+  --color-muted: #64748b;
+  --color-faint: #94a3b8;
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-xl: 14px;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text-main font-sans antialiased selection:bg-brand-blue/30;
+    font-size: 13px;
+  }
+
+  /* Refined Scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-bg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border-light rounded-full hover:bg-muted/50 transition-colors;
+  }
+}
+
+@layer components {
+  .technical-card {
+    @apply bg-card border border-border rounded-xl transition-all duration-200;
+  }
+  
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-bold text-[10px] tracking-tight;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.animate-blink {
+  animation: blink 2.4s infinite;
+}

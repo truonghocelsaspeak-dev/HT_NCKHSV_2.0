@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "Notification": {
+      "title": "Notification",
+      "description": "Represents a system notification or audit log entry for task changes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who performed the action." },
+        "userEmail": { "type": "string", "description": "The email of the user." },
+        "userName": { "type": "string", "description": "The display name of the user." },
+        "taskId": { "type": "integer", "description": "The row index of the task in the spreadsheet." },
+        "taskTitle": { "type": "string", "description": "The title of the task." },
+        "action": { "type": "string", "description": "The action performed (e.g., 'Add', 'Edit', 'Delete')." },
+        "changeSummary": { "type": "string", "description": "A summary of what changed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of creation." }
+      },
+      "required": ["userId", "taskId", "action", "createdAt"]
+    },
+    "TrashTask": {
+      "title": "TrashTask",
+      "description": "Represents a task that has been moved to the trash.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who deleted the task." },
+        "deletedBy": { "type": "string", "description": "The email of the user who deleted the task." },
+        "deletedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of deletion." },
+        "Công việc cụ thể": { "type": "string" },
+        "Công việc lớn": { "type": "string" },
+        "Người phụ trách": { "type": "string" },
+        "Tình trạng": { "type": "string" },
+        "Mức độ cấp thiết": { "type": "string" },
+        "Ngày bắt đầu": { "type": "string" },
+        "Hạn chót": { "type": "string" },
+        "Ngày kết thúc": { "type": "string" },
+        "Link": { "type": "string" },
+        "Người hỗ trợ": { "type": "string" },
+        "Ghi chú": { "type": "string" },
+        "Trường đã xong cần Chị An cần kiểm tra lại": { "type": "boolean" },
+        "Chị An đã kiểm tra": { "type": "boolean" },
+        "Trường ghi chú": { "type": "string" },
+        "Chị An đã ghi chú": { "type": "string" },
+        "Nội dung trao đổi": { "type": "string" }
+      },
+      "required": ["userId", "deletedAt", "Công việc cụ thể"]
+    }
+  },
+  "firestore": {
+    "notifications": {
+      "schema": "Notification",
+      "description": "Global activity feed for task updates."
+    },
+    "trash": {
+      "schema": "TrashTask",
+      "description": "Collection for soft-deleted tasks."
+    }
+  }
+}
